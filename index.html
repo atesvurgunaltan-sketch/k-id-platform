@@ -92,7 +92,7 @@ button:disabled {
   cursor: not-allowed;
 }
 
-.form-section {
+.form-section, .auth-section {
   display: none;
   background: white;
   padding: 25px;
@@ -101,7 +101,9 @@ button:disabled {
   box-shadow: 0 3px 12px #00000012;
 }
 
-.form-section.active { display: block; }
+.form-section.active, .auth-section.active {
+  display: block;
+}
 
 input, textarea {
   width: 100%;
@@ -137,7 +139,29 @@ label {
   margin-top: 15px;
   font-weight: bold;
   line-height: 1.5;
+  overflow-wrap: anywhere;
 }
+
+.auth-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.auth-card {
+  background: #F9F5F0;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.account-bar {
+  display: none;
+  text-align: center;
+  padding: 15px;
+  background: #E8D6D0;
+}
+
+.account-bar.active { display: block; }
 
 footer {
   text-align: center;
@@ -149,7 +173,7 @@ footer {
 
 @media(max-width:600px) {
   .hero h2 { font-size: 25px; }
-  .form-section { padding: 18px; }
+  .form-section, .auth-section { padding: 18px; }
 }
 </style>
 </head>
@@ -164,7 +188,16 @@ footer {
 <nav>
   <a href="#home">Ana Sayfa / Home</a>
   <a href="#applications">Başvurular / Applications</a>
+  <a href="#account">Giriş / Login</a>
 </nav>
+
+<div class="account-bar" id="accountBar">
+  <span id="accountText"></span>
+  <br>
+  <button type="button" onclick="logout()">
+    Çıkış Yap / Log Out
+  </button>
+</div>
 
 <section class="hero" id="home">
   <h2>Your Music. Your Identity. / Müziğin. Kimliğin.</h2>
@@ -175,52 +208,145 @@ footer {
   </p>
 </section>
 
-<main class="container" id="applications">
+<main class="container">
 
-  <h2>Başvurular / Applications</h2>
-  <p>
-    Başvuru türünü seç / Choose your application type.
-  </p>
+  <!-- ACCOUNT SECTION -->
 
-  <div class="cards">
+  <section class="auth-section active" id="account">
 
-    <div class="card">
-      <h3>Şirket / Music Company</h3>
-      <p>
-        Kendi müzik şirketini kur.
-        <br>
-        Register your own music company.
-      </p>
-      <button onclick="showForm('companyForm')">
-        Başvur / Apply
-      </button>
+    <h2>Hesap İşlemleri / Account</h2>
+
+    <p class="form-description">
+      Başvuru yapmak için giriş yap veya hesap oluştur.
+      <br>
+      Log in or create an account to submit applications.
+    </p>
+
+    <div class="auth-grid">
+
+      <div class="auth-card">
+        <h3>Giriş Yap / Login</h3>
+
+        <form id="loginForm">
+
+          <label>E-posta / Email</label>
+          <input
+            type="email"
+            name="email"
+            autocomplete="email"
+            required
+          >
+
+          <label>Şifre / Password</label>
+          <input
+            type="password"
+            name="password"
+            autocomplete="current-password"
+            required
+          >
+
+          <button type="submit">
+            Giriş Yap / Login
+          </button>
+
+        </form>
+      </div>
+
+      <div class="auth-card">
+        <h3>Hesap Oluştur / Sign Up</h3>
+
+        <form id="signupForm">
+
+          <label>E-posta / Email</label>
+          <input
+            type="email"
+            name="email"
+            autocomplete="email"
+            required
+          >
+
+          <label>Şifre / Password</label>
+          <input
+            type="password"
+            name="password"
+            minlength="8"
+            autocomplete="new-password"
+            required
+          >
+
+          <label>Şifre Tekrar / Confirm Password</label>
+          <input
+            type="password"
+            name="confirm_password"
+            minlength="8"
+            autocomplete="new-password"
+            required
+          >
+
+          <button type="submit">
+            Kayıt Ol / Sign Up
+          </button>
+
+        </form>
+      </div>
+
     </div>
 
-    <div class="card">
-      <h3>Grup / Music Group</h3>
-      <p>
-        Müzik grubunu platforma kaydet.
-        <br>
-        Register your music group.
-      </p>
-      <button onclick="showForm('groupForm')">
-        Başvur / Apply
-      </button>
+    <p class="status" id="authStatus" aria-live="polite"></p>
+
+  </section>
+
+  <!-- APPLICATIONS -->
+
+  <section id="applications">
+
+    <h2>Başvurular / Applications</h2>
+
+    <p>
+      Başvuru türünü seç / Choose your application type.
+    </p>
+
+    <div class="cards">
+
+      <div class="card">
+        <h3>Şirket / Music Company</h3>
+        <p>
+          Kendi müzik şirketini kur.
+          <br>
+          Register your own music company.
+        </p>
+        <button type="button" onclick="showForm('companyForm')">
+          Başvur / Apply
+        </button>
+      </div>
+
+      <div class="card">
+        <h3>Grup / Music Group</h3>
+        <p>
+          Müzik grubunu platforma kaydet.
+          <br>
+          Register your music group.
+        </p>
+        <button type="button" onclick="showForm('groupForm')">
+          Başvur / Apply
+        </button>
+      </div>
+
+      <div class="card">
+        <h3>Solo Sanatçı / Solo Artist</h3>
+        <p>
+          Bağımsız RP sanatçısı olarak katıl.
+          <br>
+          Join as an independent RP artist.
+        </p>
+        <button type="button" onclick="showForm('soloForm')">
+          Başvur / Apply
+        </button>
+      </div>
+
     </div>
 
-    <div class="card">
-      <h3>Solo Sanatçı / Solo Artist</h3>
-      <p>
-        Bağımsız RP sanatçısı olarak katıl.
-        <br>
-        Join as an independent RP artist.
-      </p>
-      <button onclick="showForm('soloForm')">
-        Başvur / Apply
-      </button>
-    </div>
-
-  </div>
+  </section>
 
   <!-- COMPANY FORM -->
 
@@ -243,19 +369,20 @@ footer {
       <input name="logo_url" type="url" required>
 
       <label>Açıklama / Description *</label>
-      <textarea name="description" required
-        placeholder="Şirketinin hikâyesini anlat / Describe your company"></textarea>
+      <textarea name="description" required></textarea>
 
       <label>CEO Karakter Adı / CEO Character Name *</label>
       <input name="ceo_name" required>
 
-      <label>İletişim Bilgileri / Contact Information (Optional)</label>
+      <label>İletişim Bilgileri / Contact Information</label>
       <input name="contact_info">
 
-      <label>Sosyal Medya / Social Media (Optional)</label>
+      <label>Sosyal Medya / Social Media</label>
       <input name="social_media">
 
-      <button type="submit">Başvuruyu Gönder / Submit Application</button>
+      <button type="submit">
+        Başvuruyu Gönder / Submit Application
+      </button>
 
       <p class="status" id="companyStatus" aria-live="polite"></p>
 
@@ -279,27 +406,27 @@ footer {
       <label>Grup Adı / Group Name *</label>
       <input name="group_name" required>
 
-      <label>Bağlı Olduğu Şirket / Company Name (Optional)</label>
+      <label>Bağlı Olduğu Şirket / Company Name</label>
       <input name="company_name">
 
       <label>Üyeler (RP Karakterleri) / Members (RP Characters) *</label>
-      <textarea name="members" required
-        placeholder="Karakter isimlerini yaz / Enter character names"></textarea>
+      <textarea name="members" required></textarea>
 
-      <label>Üye Sayısı / Member Count (Optional)</label>
+      <label>Üye Sayısı / Member Count</label>
       <input name="member_count" type="number" min="1" step="1">
 
-      <label>Çıkış Tarihi / Debut Date (Optional)</label>
+      <label>Çıkış Tarihi / Debut Date</label>
       <input name="debut_date" type="date">
 
-      <label>Konsept / Concept (Optional)</label>
-      <textarea name="concept"
-        placeholder="Grubunun konsepti / Describe your group concept"></textarea>
+      <label>Konsept / Concept</label>
+      <textarea name="concept"></textarea>
 
-      <label>Logo URL / Logo Bağlantısı (Optional)</label>
+      <label>Logo URL / Logo Bağlantısı</label>
       <input name="logo_url" type="url">
 
-      <button type="submit">Başvuruyu Gönder / Submit Application</button>
+      <button type="submit">
+        Başvuruyu Gönder / Submit Application
+      </button>
 
       <p class="status" id="groupStatus" aria-live="polite"></p>
 
@@ -323,23 +450,24 @@ footer {
       <label>Sahne Adı / Stage Name *</label>
       <input name="stage_name" required>
 
-      <label>Bağlı Olduğu Şirket / Company Name (Optional)</label>
+      <label>Bağlı Olduğu Şirket / Company Name</label>
       <input name="company_name">
 
       <label>Karakterin Tam Adı / Character Full Name *</label>
       <input name="artist_name" required>
 
-      <label>Çıkış Tarihi / Debut Date (Optional)</label>
+      <label>Çıkış Tarihi / Debut Date</label>
       <input name="debut_date" type="date">
 
-      <label>Müzik Türü / Music Genre (Optional)</label>
-      <input name="music_genre"
-        placeholder="Pop, R&B, Hip-Hop...">
+      <label>Müzik Türü / Music Genre</label>
+      <input name="music_genre">
 
-      <label>Fotoğraf URL / Photo URL (Optional)</label>
+      <label>Fotoğraf URL / Photo URL</label>
       <input name="photo_url" type="url">
 
-      <button type="submit">Başvuruyu Gönder / Submit Application</button>
+      <button type="submit">
+        Başvuruyu Gönder / Submit Application
+      </button>
 
       <p class="status" id="soloStatus" aria-live="polite"></p>
 
@@ -360,7 +488,7 @@ footer {
 const SUPABASE_URL =
   "https://dtvarvlzmgbzidsgpqaa.supabase.co";
 
-// Supabase Publishable Key değerini buraya yaz.
+// BURAYA mevcut Publishable Key değerini koy.
 const SUPABASE_ANON_KEY = "sb_publishable_SjeNT1WRICsHSsZyoiaZ4g_rP6h8bU9";
 
 const db = window.supabase.createClient(
@@ -368,19 +496,266 @@ const db = window.supabase.createClient(
   SUPABASE_ANON_KEY
 );
 
-// FORM DISPLAY
+let currentUser = null;
+let pendingFormId = null;
 
-function showForm(id) {
+// MESSAGE
+
+function setAuthMessage(message, color = "#7B263A") {
+  const status = document.getElementById("authStatus");
+  status.textContent = message;
+  status.style.color = color;
+}
+
+// AUTH UI
+
+function updateAccountUI(user) {
+
+  currentUser = user;
+
+  const accountBar = document.getElementById("accountBar");
+  const accountText = document.getElementById("accountText");
+  const accountSection = document.getElementById("account");
+
+  if (user) {
+
+    accountBar.classList.add("active");
+    accountText.textContent =
+      "Giriş yapıldı / Logged in";
+
+    accountSection.classList.remove("active");
+
+    if (pendingFormId) {
+      const formId = pendingFormId;
+      pendingFormId = null;
+      showForm(formId);
+    }
+
+  } else {
+
+    accountBar.classList.remove("active");
+    accountText.textContent = "";
+    accountSection.classList.add("active");
+
+  }
+
+}
+
+// INITIAL SESSION
+
+async function initializeAuth() {
+
+  const { data, error } = await db.auth.getSession();
+
+  if (error) {
+    setAuthMessage(
+      "Oturum kontrol edilemedi. / Could not check session.",
+      "red"
+    );
+    return;
+  }
+
+  updateAccountUI(data.session?.user || null);
+
+}
+
+// AUTH STATE CHANGES
+
+db.auth.onAuthStateChange((event, session) => {
+
+  updateAccountUI(session?.user || null);
+
+});
+
+// SIGN UP
+
+document.getElementById("signupForm")
+.addEventListener("submit", async function(event) {
+
+  event.preventDefault();
+
+  const form = event.currentTarget;
+  const button = form.querySelector('button[type="submit"]');
+  const data = Object.fromEntries(new FormData(form).entries());
+
+  if (data.password !== data.confirm_password) {
+    setAuthMessage(
+      "Şifreler eşleşmiyor. / Passwords do not match.",
+      "red"
+    );
+    return;
+  }
+
+  if (data.password.length < 8) {
+    setAuthMessage(
+      "Şifre en az 8 karakter olmalı. / Password must be at least 8 characters.",
+      "red"
+    );
+    return;
+  }
+
+  button.disabled = true;
+  setAuthMessage(
+    "Hesap oluşturuluyor... / Creating account..."
+  );
+
+  try {
+
+    const { data: result, error } = await db.auth.signUp({
+      email: data.email.trim(),
+      password: data.password,
+      options: {
+        emailRedirectTo: window.location.origin
+      }
+    });
+
+    if (error) throw error;
+
+    if (result.session) {
+
+      setAuthMessage(
+        "Hesabın oluşturuldu! / Your account has been created!",
+        "green"
+      );
+
+    } else {
+
+      setAuthMessage(
+        "Kayıt başarılı! E-posta adresine gönderilen doğrulama bağlantısına tıkla. / Registration successful! Please check your email and confirm your address.",
+        "green"
+      );
+
+    }
+
+    form.reset();
+
+  } catch (error) {
+
+    console.error(error);
+
+    setAuthMessage(
+      "Kayıt başarısız: " + error.message,
+      "red"
+    );
+
+  } finally {
+
+    button.disabled = false;
+
+  }
+
+});
+
+// LOGIN
+
+document.getElementById("loginForm")
+.addEventListener("submit", async function(event) {
+
+  event.preventDefault();
+
+  const form = event.currentTarget;
+  const button = form.querySelector('button[type="submit"]');
+  const data = Object.fromEntries(new FormData(form).entries());
+
+  button.disabled = true;
+
+  setAuthMessage(
+    "Giriş yapılıyor... / Logging in..."
+  );
+
+  try {
+
+    const { data: result, error } =
+      await db.auth.signInWithPassword({
+        email: data.email.trim(),
+        password: data.password
+      });
+
+    if (error) throw error;
+
+    updateAccountUI(result.user);
+
+    setAuthMessage(
+      "Başarıyla giriş yaptın! / Successfully logged in!",
+      "green"
+    );
+
+    form.reset();
+
+  } catch (error) {
+
+    console.error(error);
+
+    setAuthMessage(
+      "Giriş başarısız. E-posta ve şifreni kontrol et. / Login failed. Check your email and password.",
+      "red"
+    );
+
+  } finally {
+
+    button.disabled = false;
+
+  }
+
+});
+
+// LOGOUT
+
+async function logout() {
+
+  const { error } = await db.auth.signOut();
+
+  if (error) {
+    alert("Çıkış yapılamadı. / Could not log out.");
+    return;
+  }
 
   document.querySelectorAll(".form-section").forEach(form => {
     form.classList.remove("active");
   });
 
-  const selectedForm = document.getElementById(id);
+  pendingFormId = null;
 
-  selectedForm.classList.add("active");
+  setAuthMessage(
+    "Başarıyla çıkış yaptın. / Successfully logged out.",
+    "green"
+  );
 
-  selectedForm.scrollIntoView({
+  document.getElementById("account").scrollIntoView({
+    behavior: "smooth"
+  });
+
+}
+
+// FORM DISPLAY
+
+function showForm(id) {
+
+  if (!currentUser) {
+
+    pendingFormId = id;
+
+    setAuthMessage(
+      "Başvuru yapmadan önce giriş yapmalısın. / Please log in before applying.",
+      "red"
+    );
+
+    document.getElementById("account").classList.add("active");
+
+    document.getElementById("account").scrollIntoView({
+      behavior: "smooth"
+    });
+
+    return;
+  }
+
+  document.querySelectorAll(".form-section").forEach(form => {
+    form.classList.remove("active");
+  });
+
+  document.getElementById(id).classList.add("active");
+
+  document.getElementById(id).scrollIntoView({
     behavior: "smooth",
     block: "start"
   });
@@ -407,11 +782,23 @@ async function submitApplication(
   const status = document.getElementById(statusId);
   const button = form.querySelector('button[type="submit"]');
 
+  if (!currentUser) {
+
+    status.textContent =
+      "Başvuru için giriş yapmalısın. / You must log in to apply.";
+
+    status.style.color = "red";
+
+    return;
+  }
+
   const data = Object.fromEntries(
     new FormData(form).entries()
   );
 
-  status.textContent = "Başvuru gönderiliyor... / Submitting application...";
+  status.textContent =
+    "Başvuru gönderiliyor... / Submitting application...";
+
   status.style.color = "#7B263A";
 
   button.disabled = true;
@@ -428,16 +815,15 @@ async function submitApplication(
       record[field] = getOptional(data[field] || "");
     });
 
-    // Existing database structure is preserved.
-    record.user_id = null;
+    // Attach the application to the authenticated account.
+    record.user_id = currentUser.id;
 
     if (record.member_count !== undefined) {
 
-      if (record.member_count === null) {
-        record.member_count = null;
-      } else {
-        record.member_count = Number(record.member_count);
-      }
+      record.member_count =
+        record.member_count === null
+          ? null
+          : Number(record.member_count);
 
     }
 
@@ -445,9 +831,7 @@ async function submitApplication(
       .from(table)
       .insert(record);
 
-    if (error) {
-      throw error;
-    }
+    if (error) throw error;
 
     status.textContent =
       "Başvurun başarıyla gönderildi! Yönetici onayı bekleniyor. / Application submitted successfully! Awaiting admin approval.";
@@ -461,7 +845,7 @@ async function submitApplication(
     console.error("Application error:", error);
 
     status.textContent =
-      "Başvuru gönderilemedi. Lütfen tekrar deneyin. / Application failed. Please try again.";
+      "Başvuru gönderilemedi: " + error.message;
 
     status.style.color = "red";
 
@@ -548,6 +932,10 @@ document.getElementById("soloApplication")
   );
 
 });
+
+// START
+
+initializeAuth();
 
 </script>
 
