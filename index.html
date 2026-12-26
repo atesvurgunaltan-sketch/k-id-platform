@@ -530,13 +530,13 @@ function setAuthMessage(message, color = "#7B263A") {
 function updateAccountUI(user) {
 
   currentUser = user;
+  checkAdmin();
 
   const accountBar = document.getElementById("accountBar");
   const accountText = document.getElementById("accountText");
   const accountSection = document.getElementById("account");
 
   if (user) {
-  checkAdmin ();
     async function loadAdminApplications() {
   if (!isAdmin) return;
 
