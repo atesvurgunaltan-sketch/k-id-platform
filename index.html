@@ -510,7 +510,13 @@ function setAuthMessage(message, color = "#7B263A") {
   status.textContent = message;
   status.style.color = color;
 }
-  async function checkAdmin() {
+async function checkAdmin() {
+  if (!currentUser) {
+    isAdmin = false;
+    document.getElementById("adminPanel").classList.remove("active");
+    return;
+  }
+
   const { data, error } = await db
     .from("admin_users")
     .select("user_id")
@@ -518,28 +524,20 @@ function setAuthMessage(message, color = "#7B263A") {
     .maybeSingle();
 
   isAdmin = !error && !!data;
-  console.log("Admin kontrolü:", data, error);
 
   if (isAdmin) {
     document.getElementById("adminPanel").classList.add("active");
     loadAdminApplications();
+  } else {
+    document.getElementById("adminPanel").classList.remove("active");
   }
-  }
-
+}
 // AUTH UI
-
-function updateAccountUI(user) {
-
-  currentUser = user;
-  checkAdmin();
-
-  const accountBar = document.getElementById("accountBar");
-  const accountText = document.getElementById("accountText");
-  const accountSection = document.getElementById("account");
-
-  if (user) {
-    async function loadAdminApplications() {
+async function loadAdminApplications() {
   if (!isAdmin) return;
+
+  const container = document.getElementById("adminApplications");
+  container.textContent = "Başvurular yükleniyor...";
 
   const tables = [
     "company_applications",
@@ -547,35 +545,47 @@ function updateAccountUI(user) {
     "solo_applications"
   ];
 
-  const container = document.getElementById("adminApplications");
-  container.innerHTML = "";
+  container.textContent = "";
 
   for (const table of tables) {
-    const { data, error } = await db
-      .from(table)
-      .select("*")
-      .order("created_at", { ascending: false });
+    const { data, error } = await db.from(table).select("*");
+
+    const heading = document.createElement("h3");
+    heading.textContent = table;
+    container.appendChild(heading);
 
     if (error) {
-      container.textContent = "Başvurular yüklenemedi.";
-      return;
+      container.append("Hata: " + error.message);
+      continue;
+    }
+
+    if (!data || data.length === 0) {
+      container.append("Başvuru bulunamadı.");
+      continue;
     }
 
     data.forEach(app => {
-      const item = document.createElement("div");
-      item.style.padding = "15px";
-      item.style.borderBottom = "1px solid #ddd";
-
-      const name =
-        app.company_name || app.group_name || app.stage_name;
-
-      item.textContent =
-        name + " — " + app.status;
-
+      const item = document.createElement("p");
+      item.textContent = JSON.stringify(app);
       container.appendChild(item);
     });
   }
-    }
+}
+function updateAccountUI(user) {
+
+  currentUser = user;
+  if (user) checkAdmin();
+else {
+  isAdmin = false;
+  document.getElementById("adminPanel").classList.remove("active");
+}
+
+  const accountBar = document.getElementById("accountBar");
+  const accountText = document.getElementById("accountText");
+  const accountSection = document.getElementById("account");
+
+  if (user) {
+    
 
     accountBar.classList.add("active");
     accountText.textContent =
