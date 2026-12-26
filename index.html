@@ -518,6 +518,7 @@ function setAuthMessage(message, color = "#7B263A") {
     .maybeSingle();
 
   isAdmin = !error && !!data;
+  console.log("Admin kontrolü:", data, error);
 
   if (isAdmin) {
     document.getElementById("adminPanel").classList.add("active");
