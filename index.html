@@ -522,6 +522,7 @@ function updateAccountUI(user) {
   const accountSection = document.getElementById("account");
 
   if (user) {
+  checkAdmin ();
 
     accountBar.classList.add("active");
     accountText.textContent =
