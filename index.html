@@ -1,7 +1,13 @@
 
-* {
-  box-sizing: border-box;
-}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K-ID | Music Industry Roleplay</title>
+
+<style>
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -15,6 +21,8 @@ header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
   background: #7B263A;
 }
 
@@ -27,7 +35,7 @@ header {
 nav a {
   color: white;
   text-decoration: none;
-  margin-left: 18px;
+  margin: 7px;
   font-size: 14px;
 }
 
@@ -39,17 +47,15 @@ nav a {
 }
 
 .hero h1 {
-  font-size: 52px;
+  font-size: 48px;
   margin: 0 0 15px;
 }
 
-.hero h1 span {
-  color: #E8D4B8;
-}
+.hero h1 span { color: #E8D4B8; }
 
 .hero p {
-  color: #F3EBDD;
   font-size: 17px;
+  line-height: 1.6;
 }
 
 .button {
@@ -63,13 +69,9 @@ nav a {
   font-weight: bold;
 }
 
-main {
-  padding: 45px 7%;
-}
+main { padding: 45px 7%; }
 
-h2 {
-  color: #7B263A;
-}
+h2 { color: #7B263A; }
 
 .cards {
   display: grid;
@@ -84,9 +86,7 @@ h2 {
   border-radius: 14px;
 }
 
-.card h3 {
-  color: #7B263A;
-}
+.card h3 { color: #7B263A; }
 
 footer {
   text-align: center;
@@ -94,3 +94,62 @@ footer {
   color: #F3EBDD;
   background: #4A1726;
 }
+
+@media (max-width: 600px) {
+  .hero h1 { font-size: 34px; }
+  header { justify-content: center; }
+  nav { text-align: center; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">K-ID</div>
+  <nav>
+    <a href="#">Ana Sayfa</a>
+    <a href="#companies">Şirketler</a>
+    <a href="#artists">Sanatçılar</a>
+    <a href="#events">Etkinlikler</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Your Music. <span>Your Identity.</span></h1>
+  <p>Müzik dünyanı kur, sanatçılarını keşfet ve kendi hikâyeni yaz.</p>
+  <a class="button" href="#explore">K-ID Dünyasını Keşfet</a>
+</section>
+
+<main id="explore">
+  <h2>K-ID Dünyası</h2>
+
+  <div class="cards">
+    <div class="card" id="companies">
+      <h3>🏢 Müzik Şirketleri</h3>
+      <p>Kendi müzik şirketini kur ve yönet.</p>
+    </div>
+
+    <div class="card" id="artists">
+      <h3>🎤 Gruplar ve Soloistler</h3>
+      <p>Sanatçı profillerini oluştur ve müzik dünyasına katıl.</p>
+    </div>
+
+    <div class="card">
+      <h3>💿 Albümler ve Şarkılar</h3>
+      <p>Yeni çalışmalarını yayınla.</p>
+    </div>
+
+    <div class="card" id="events">
+      <h3>🏆 Etkinlikler ve Ödüller</h3>
+      <p>Konserlere, yarışmalara ve ödül törenlerine katıl.</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  © 2026 K-ID — Music Industry Roleplay
+</footer>
+
+</body>
+</html>
