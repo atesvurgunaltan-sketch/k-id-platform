@@ -510,6 +510,20 @@ function setAuthMessage(message, color = "#7B263A") {
   status.textContent = message;
   status.style.color = color;
 }
+  async function checkAdmin() {
+  const { data, error } = await db
+    .from("admin_users")
+    .select("user_id")
+    .eq("user_id", currentUser.id)
+    .maybeSingle();
+
+  isAdmin = !error && !!data;
+
+  if (isAdmin) {
+    document.getElementById("adminPanel").classList.add("active");
+    loadAdminApplications();
+  }
+  }
 
 // AUTH UI
 
@@ -523,6 +537,44 @@ function updateAccountUI(user) {
 
   if (user) {
   checkAdmin ();
+    async function loadAdminApplications() {
+  if (!isAdmin) return;
+
+  const tables = [
+    "company_applications",
+    "group_applications",
+    "solo_applications"
+  ];
+
+  const container = document.getElementById("adminApplications");
+  container.innerHTML = "";
+
+  for (const table of tables) {
+    const { data, error } = await db
+      .from(table)
+      .select("*")
+      .order("created_at", { ascending: false });
+
+    if (error) {
+      container.textContent = "Başvurular yüklenemedi.";
+      return;
+    }
+
+    data.forEach(app => {
+      const item = document.createElement("div");
+      item.style.padding = "15px";
+      item.style.borderBottom = "1px solid #ddd";
+
+      const name =
+        app.company_name || app.group_name || app.stage_name;
+
+      item.textContent =
+        name + " — " + app.status;
+
+      container.appendChild(item);
+    });
+  }
+    }
 
     accountBar.classList.add("active");
     accountText.textContent =
