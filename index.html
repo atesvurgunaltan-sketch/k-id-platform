@@ -289,6 +289,16 @@ Envanterini görmek için giriş yap.
 <input name="event_date" type="date">
 <label>Etkinlik Yeri</label>
 <input name="location">
+ <label>Etkinlik Ücreti (K-ID RP)</label>
+<input
+  name="price"
+  type="number"
+  min="0"
+  max="400"
+  step="1"
+  value="0"
+  required
+>
 <button type="submit">Etkinlik Ekle</button>
 <p id="eventStatus" class="status"></p>
 </form>
