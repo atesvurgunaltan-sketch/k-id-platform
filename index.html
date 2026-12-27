@@ -438,6 +438,8 @@ async function checkAdmin() {
   }
 
   isAdmin = !!data;
+  console.log("ADMIN DURUMU:", isAdmin,
+  "KULLANICI:", currentUser.id);
 
   if (isAdmin) {
     panel.classList.add("active");
