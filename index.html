@@ -100,13 +100,31 @@ footer{text-align:center;padding:25px;background:#4A1726;color:white;margin-top:
 <div class="card">
 <h3>Hesap Oluştur / Sign Up</h3>
 <form id="signupForm">
-<label>E-posta / Email</label>
-<input type="email" name="email" required>
-<label>Şifre / Password</label>
-<input type="password" name="password" minlength="8" required>
-<label>Şifre Tekrar</label>
-<input type="password" name="confirm_password" minlength="8" required>
-<button type="submit">Kayıt Ol</button>
+  <label>Ad / First Name</label>
+  <input type="text" name="first_name" required>
+
+  <label>Soyad / Last Name</label>
+  <input type="text" name="last_name" required>
+
+  <label>Kullanıcı Adı / Username</label>
+  <input type="text" name="username" required minlength="3">
+
+  <label>Görünen Ad / Display Name</label>
+  <input type="text" name="display_name" required>
+
+  <label>E-posta / Email</label>
+  <input type="email" name="email" required>
+
+  <label>Şifre / Password</label>
+  <input type="password" name="password" minlength="8" required>
+
+  <label>Şifre Tekrar</label>
+  <input type="password" name="confirm_password" minlength="8" required>
+
+  <label>Profil Fotoğrafı</label>
+  <input type="file" name="avatar" accept="image/*">
+
+  <button type="submit">Kayıt Ol / Sign Up</button>
 </form>
 </div>
 </div>
@@ -423,40 +441,97 @@ document.getElementById("signupForm").addEventListener("submit", async e => {
 
   const form = e.currentTarget;
   const data = Object.fromEntries(new FormData(form));
+  const avatarFile = form.elements.avatar.files[0];
+
+  const username = data.username.trim().toLowerCase();
 
   if (data.password !== data.confirm_password) {
     message("authStatus", "Şifreler eşleşmiyor.", "red");
     return;
   }
 
-  if (data.password.length < 8) {
-    message("authStatus", "Şifre en az 8 karakter olmalı.", "red");
+  if (!/^[a-z0-9_]{3,20}$/.test(username)) {
+    message("authStatus", "Kullanıcı adı 3-20 karakter olmalı. Yalnızca İngilizce harf, rakam ve _ kullanabilirsin.", "red");
     return;
+  }
+
+  if (avatarFile) {
+    if (!avatarFile.type.startsWith("image/")) {
+      message("authStatus", "Lütfen bir görsel dosyası seç.", "red");
+      return;
+    }
+
+    if (avatarFile.size > 5 * 1024 * 1024) {
+      message("authStatus", "Fotoğraf en fazla 5 MB olabilir.", "red");
+      return;
+    }
   }
 
   const button = form.querySelector("button");
   button.disabled = true;
+  message("authStatus", "Hesabın oluşturuluyor...");
 
   try {
     const { data: result, error } = await db.auth.signUp({
       email: data.email.trim(),
       password: data.password,
       options: {
-        emailRedirectTo: window.location.origin
+        emailRedirectTo: window.location.origin,
+        data: {
+          first_name: data.first_name.trim(),
+          last_name: data.last_name.trim(),
+          username: username,
+          display_name: data.display_name.trim()
+        }
       }
     });
 
     if (error) throw error;
 
-    message(
-      "authStatus",
-      result.session
-        ? "Hesabın oluşturuldu!"
-        : "Kayıt başarılı! E-postana gönderilen doğrulama bağlantısına tıkla.",
-      "green"
-    );
+    if (result.session && avatarFile) {
+      const extension = avatarFile.name.split(".").pop().toLowerCase();
+      const filePath = `${result.user.id}/${crypto.randomUUID()}.${extension}`;
+
+      const { error: uploadError } = await db.storage
+        .from("profile-photos")
+        .upload(filePath, avatarFile, {
+          contentType: avatarFile.type,
+          upsert: false
+        });
+
+      if (uploadError) {
+        throw new Error("Hesabın oluşturuldu fakat fotoğraf yüklenemedi: " + uploadError.message);
+      }
+
+      const { data: imageData } = db.storage
+        .from("profile-photos")
+        .getPublicUrl(filePath);
+
+      const { error: profileError } = await db
+        .from("profiles")
+        .update({ avatar_url: imageData.publicUrl })
+        .eq("id", result.user.id);
+
+      if (profileError) {
+        throw new Error("Hesabın oluşturuldu fakat fotoğraf profiline kaydedilemedi: " + profileError.message);
+      }
+    }
+
+    if (result.session) {
+      message("authStatus", "Hesabın oluşturuldu! K-ID'ye hoş geldin!", "green");
+      await updateAccountUI(result.user);
+    } else {
+      message(
+        "authStatus",
+        avatarFile
+          ? "Kayıt başarılı! E-postanı doğrula. Profil fotoğrafını giriş yaptıktan sonra ekleyebileceğiz."
+          : "Kayıt başarılı! E-postana gönderilen doğrulama bağlantısına tıkla.",
+        "green"
+      );
+    }
 
     form.reset();
+
   } catch (error) {
     message("authStatus", "Kayıt başarısız: " + error.message, "red");
   } finally {
