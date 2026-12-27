@@ -760,6 +760,7 @@ async function loadPublicProfiles() {
 
 async function loadEvents() {
   const box = document.getElementById("eventList");
+
   const {data, error} = await db
     .from("events")
     .select("*")
@@ -772,6 +773,28 @@ async function loadEvents() {
     box.textContent = "Etkinlik sistemi veritabanı kurulumu bekliyor.";
     return;
   }
+
+  if (!data?.length) {
+    box.textContent = "Henüz etkinlik bulunmuyor.";
+    return;
+  }
+
+  data.forEach(event => {
+    const div = document.createElement("div");
+    div.className = "item";
+
+    div.innerHTML = `
+      <h3>${escapeHTML(event.title)}</h3>
+      <p>${escapeHTML(event.description)}</p>
+      <p>${escapeHTML(event.event_date || "Tarih açıklanmadı")}</p>
+      <p>${escapeHTML(event.location || "")}</p>
+      <p class="price">${Number(event.price || 0) === 0 ? "Ücretsiz" : Number(event.price) + " RP"}</p>
+      <button onclick="joinEvent('${escapeHTML(event.id)}')">Etkinliğe Katıl</button>
+    `;
+
+    box.appendChild(div);
+  });
+}
 
   if (!data?.length) {
     box.textContent = "Henüz etkinlik bulunmuyor.";
