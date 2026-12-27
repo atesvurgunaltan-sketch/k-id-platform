@@ -560,7 +560,8 @@ async function loadAdminApplications() {
     heading.textContent = titleText;
     container.appendChild(heading);
 
-    const { data, error } = await db.from(table).select("*");
+    const { data, error } = await
+    db.from(table).select("*");
 
     if (error) {
       container.append("Hata: " + error.message);
