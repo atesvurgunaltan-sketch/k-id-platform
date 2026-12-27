@@ -1069,7 +1069,12 @@ document.getElementById("productForm").addEventListener("submit",async e => {
 
   const form = e.currentTarget;
   const data = Object.fromEntries(new FormData(form));
+const price = Number(data.price);
 
+if (!Number.isInteger(price) || price < 1 || price > 400) {
+  message("productStatus", "Ürün fiyatı 1-400 RP arasında olmalı.", "red");
+  return;
+}
   const {error} = await db.from("store_products").insert({
     name:data.name.trim(),
     description:clean(data.description),
