@@ -539,7 +539,8 @@ async function checkAdmin() {
     document.getElementById("adminPanel").classList.remove("active");
   }
 }
-// AUTH UI
+// ADMIN APPLICATIONS
+
 async function loadAdminApplications() {
   if (!isAdmin) return;
 
@@ -547,19 +548,19 @@ async function loadAdminApplications() {
   container.textContent = "Başvurular yükleniyor...";
 
   const tables = [
-    "company_applications",
-    "group_applications",
-    "solo_applications"
+    ["company_applications", "Şirket Başvuruları"],
+    ["group_applications", "Grup Başvuruları"],
+    ["solo_applications", "Solo Başvuruları"]
   ];
 
   container.textContent = "";
 
-  for (const table of tables) {
-    const { data, error } = await db.from(table).select("*");
-
+  for (const [table, titleText] of tables) {
     const heading = document.createElement("h3");
-    heading.textContent = table;
+    heading.textContent = titleText;
     container.appendChild(heading);
+
+    const { data, error } = await db.from(table).select("*");
 
     if (error) {
       container.append("Hata: " + error.message);
@@ -571,22 +572,61 @@ async function loadAdminApplications() {
       continue;
     }
 
-    data.forEach(app => {
-      const item = document.createElement("p");
-      item.textContent = JSON.stringify(app);
+    for (const app of data) {
+      const item = document.createElement("div");
+      item.style.padding = "15px";
+      item.style.borderBottom = "1px solid #ddd";
+
+      const name =
+        app.company_name || app.group_name || app.stage_name || "Başvuru";
+
+      const info = document.createElement("p");
+      info.textContent = name + " — Durum: " + (app.status || "pending");
+      item.appendChild(info);
+
+      for (const [status, label] of [
+        ["approved", "Onayla"],
+        ["rejected", "Reddet"]
+      ]) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = label;
+
+        button.onclick = async () => {
+          if (!app.id) {
+            alert("Başvuru ID bilgisi bulunamadı.");
+            return;
+          }
+
+          const { error } = await db
+            .from(table)
+            .update({ status })
+            .eq("id", app.id);
+
+          if (error) {
+            alert(error.message);
+          } else {
+            alert("Başvuru güncellendi.");
+            await loadAdminApplications();
+          }
+        };
+
+        item.appendChild(button);
+      }
+
       container.appendChild(item);
-    });
+    }
   }
 }
+
+// ADMIN CHECK
+
 async function checkAdmin() {
   const panel = document.getElementById("adminPanel");
-  const info = document.getElementById("adminApplications");
-
-  panel.classList.add("active");
-  info.textContent = "Yönetici kontrol ediliyor...";
 
   if (!currentUser) {
-    info.textContent = "Hata: Kullanıcı girişi bulunamadı.";
+    isAdmin = false;
+    panel.classList.remove("active");
     return;
   }
 
@@ -596,50 +636,47 @@ async function checkAdmin() {
     .eq("user_id", currentUser.id)
     .maybeSingle();
 
-  if (error) {
-    info.textContent = "Supabase hatası: " + error.message;
-    return;
-  }
+  console.log("Admin kontrolü:", data, error);
 
-  if (!data) {
-    info.textContent = "Yönetici kaydı bulunamadı. UID: " + currentUser.id;
-    return;
-  }
+  isAdmin = !error && !!data;
 
-  isAdmin = true;
-  info.textContent = "Yönetici doğrulandı! Başvurular yükleniyor...";
-  await loadAdminApplications();
+  if (isAdmin) {
+    panel.classList.add("active");
+    await loadAdminApplications();
+  } else {
+    panel.classList.remove("active");
+  }
 }
+
+// AUTH UI
+
+async function updateAccountUI(user) {
+  currentUser = user;
 
   const accountBar = document.getElementById("accountBar");
   const accountText = document.getElementById("accountText");
   const accountSection = document.getElementById("account");
 
   if (user) {
-    
-
     accountBar.classList.add("active");
-    accountText.textContent =
-      "Giriş yapıldı / Logged in";
-
+    accountText.textContent = "Giriş yapıldı / Logged in";
     accountSection.classList.remove("active");
+
+    await checkAdmin();
 
     if (pendingFormId) {
       const formId = pendingFormId;
       pendingFormId = null;
       showForm(formId);
     }
-
   } else {
-
     accountBar.classList.remove("active");
     accountText.textContent = "";
     accountSection.classList.add("active");
-
+    isAdmin = false;
+    document.getElementById("adminPanel").classList.remove("active");
   }
-
 }
-
 // INITIAL SESSION
 
 async function initializeAuth() {
