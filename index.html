@@ -428,19 +428,23 @@ async function checkAdmin() {
     .eq("user_id", currentUser.id)
     .maybeSingle();
 
-  console.log("Admin kontrolü:", data, error);
+  if (error) {
+    isAdmin = false;
+    panel.classList.remove("active");
 
-  isAdmin = !error && !!data;
+    setAuthMessage("Admin kontrol hatası: " + error.message, "red");
+    console.error(error);
+    return;
+  }
+
+  isAdmin = !!data;
 
   if (isAdmin) {
     panel.classList.add("active");
     await loadAdminApplications();
   } else {
     panel.classList.remove("active");
-
-    if (error) {
-      console.error("Admin kontrol hatası:", error);
-    }
+    setAuthMessage("Bu hesap admin olarak bulunamadı.", "red");
   }
 }
 
@@ -590,8 +594,9 @@ async function initializeAuth() {
 db.auth.onAuthStateChange((event, session) => {
   console.log("Auth event:", event);
 
-  // Auth callback içinde yeni bir auth isteği bekletmiyoruz.
-  updateAccountUI(session?.user || null);
+  setTimeout(() => {
+    updateAccountUI(session?.user || null);
+  }, 0);
 });
 
 // SIGN UP
