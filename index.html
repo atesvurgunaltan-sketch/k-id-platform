@@ -524,6 +524,11 @@ async function checkAdmin() {
     .maybeSingle();
 
   isAdmin = !error && !!data;
+  console.log("Yönetici kontrolü:", {
+  user: currentUser.id,
+  data: data,
+  error: error
+});
 
   if (isAdmin) {
     document.getElementById("adminPanel").classList.add("active");
