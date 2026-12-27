@@ -539,6 +539,7 @@ async function checkAdmin() {
     document.getElementById("adminPanel").classList.remove("active");
   }
 }
+let isAdmin = false;
 // ADMIN APPLICATIONS
 
 async function loadAdminApplications() {
@@ -564,9 +565,11 @@ async function loadAdminApplications() {
     db.from(table).select("*");
 
     if (error) {
-      container.append("Hata: " + error.message);
+      container.append("Hata: " + 
+    error.message);
       continue;
     }
+    
 
     if (!data || data.length === 0) {
       container.append("Başvuru bulunamadı.");
