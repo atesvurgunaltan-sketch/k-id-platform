@@ -1075,6 +1075,7 @@ if (!Number.isInteger(price) || price < 0 || price > 400) {
     event_date:clean(data.event_date),
     location:clean(data.location),
     price: price,
+    owner_id: currentUser.id,
     status:"published"
   });
 
