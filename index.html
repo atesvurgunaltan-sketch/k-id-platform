@@ -576,13 +576,37 @@ async function loadAdminApplications() {
     });
   }
 }
-function updateAccountUI(user) {
+async function checkAdmin() {
+  const panel = document.getElementById("adminPanel");
+  const info = document.getElementById("adminApplications");
 
-  currentUser = user;
-  if (user) checkAdmin();
-else {
-  isAdmin = false;
-  document.getElementById("adminPanel").classList.remove("active");
+  panel.classList.add("active");
+  info.textContent = "Yönetici kontrol ediliyor...";
+
+  if (!currentUser) {
+    info.textContent = "Hata: Kullanıcı girişi bulunamadı.";
+    return;
+  }
+
+  const { data, error } = await db
+    .from("admin_users")
+    .select("user_id")
+    .eq("user_id", currentUser.id)
+    .maybeSingle();
+
+  if (error) {
+    info.textContent = "Supabase hatası: " + error.message;
+    return;
+  }
+
+  if (!data) {
+    info.textContent = "Yönetici kaydı bulunamadı. UID: " + currentUser.id;
+    return;
+  }
+
+  isAdmin = true;
+  info.textContent = "Yönetici doğrulandı! Başvurular yükleniyor...";
+  await loadAdminApplications();
 }
 
   const accountBar = document.getElementById("accountBar");
