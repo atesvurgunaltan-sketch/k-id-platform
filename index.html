@@ -1079,7 +1079,7 @@ if (!Number.isInteger(price) || price < 1 || price > 400) {
     name:data.name.trim(),
     description:clean(data.description),
     image_url:clean(data.image_url),
-    price:Number(data.price),
+    price: price,
     active:true
   });
 
