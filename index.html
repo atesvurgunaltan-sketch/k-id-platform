@@ -795,21 +795,24 @@ async function loadEvents() {
 
 async function joinEvent(eventId) {
   if (!currentUser) {
-    message("authStatus","Etkinliğe katılmak için giriş yapmalısın.","red");
+    message("authStatus", "Etkinliğe katılmak için giriş yapmalısın.", "red");
     document.getElementById("account").classList.add("active");
     document.getElementById("account").scrollIntoView({behavior:"smooth"});
     return;
   }
 
-  const {error} = await db.from("event_participants").insert({
-    event_id:eventId,
-    user_id:currentUser.id
+  const { data, error } = await db.rpc("join_paid_event", {
+    p_event_id: eventId
   });
 
   if (error) {
-    alert(error.code === "23505" ? "Bu etkinliğe zaten katıldın." : error.message);
-  } else {
-    alert("Etkinliğe katılımın kaydedildi!");
+    alert(error.message);
+  } else if (data?.success) {
+    alert(data.paid === 0
+      ? "Etkinliğe başarıyla katıldın!"
+      : "Katıldın! " + data.paid + " RP ödendi.");
+    await loadWallet();
+    await loadEvents();
   }
 }
 
