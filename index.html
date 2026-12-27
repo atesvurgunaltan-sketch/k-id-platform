@@ -385,7 +385,12 @@ footer {
 </footer>
 
 <script>
-
+window.addEventListener("error", function(event) {
+  const status = document.getElementById("authStatus");
+  if (status) {
+    status.textContent = "JavaScript hatası: " + event.message;
+  }
+});
 // SUPABASE CONNECTION
 
 const SUPABASE_URL =
