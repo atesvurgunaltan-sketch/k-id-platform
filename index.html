@@ -1036,12 +1036,19 @@ document.getElementById("eventForm").addEventListener("submit",async e => {
 
   const form = e.currentTarget;
   const data = Object.fromEntries(new FormData(form));
+ const price = Number(data.price);
+
+if (!Number.isInteger(price) || price < 0 || price > 400) {
+  message("eventStatus", "Etkinlik ücreti 0-400 RP arasında olmalı.", "red");
+  return;
+}
 
   const {error} = await db.from("events").insert({
     title:data.title.trim(),
     description:clean(data.description),
     event_date:clean(data.event_date),
     location:clean(data.location),
+    price: price,
     status:"published"
   });
 
