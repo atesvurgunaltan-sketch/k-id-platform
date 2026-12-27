@@ -1057,3 +1057,179 @@ initializeAuth();
   
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google'ın arama sonuçlarında göstereceği başlık ve açıklama -->
+    <title>Örnek Modern Web Sayfası | Başlık</title>
+    <meta name="description" content="Google SEO uyumlu, modern, mobil destekli ve hatasız HTML5 web sayfası tasarımı.">
+
+    <!-- Tasarım (CSS) Kodları -->
+    <style>
+        /* Genel Sıfırlama ve Yazı Tipi */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            color: #202124;
+            line-height: 1.6;
+        }
+
+        /* Üst Menü (Header) */
+        header {
+            background-color: #ffffff;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #1a73e8; /* Google Mavisi */
+            text-decoration: none;
+        }
+
+        nav a {
+            margin-left: 20px;
+            text-decoration: none;
+            color: #5f6368;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #1a73e8;
+        }
+
+        /* Ana Bölüm (Hero) */
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+            background-color: #ffffff;
+            border-bottom: 1px solid #e8eaed;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: #202124;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #5f6368;
+            max-width: 600px;
+            margin: 0 auto 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #1a73e8;
+            color: #ffffff;
+            padding: 12px 28px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #1557b0;
+        }
+
+        /* Kartlar Bölümü (Hizmetler/Özellikler) */
+        .container {
+            max-width: 1100px;
+            margin: 50px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 8px;
+            border: 1px solid #dadce0;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .card h2 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #1a73e8;
+        }
+
+        /* Alt Kısım (Footer) */
+        footer {
+            text-align: center;
+            padding: 25px;
+            background-color: #ffffff;
+            border-top: 1px solid #e8eaed;
+            color: #5f6368;
+            font-size: 0.9rem;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Üst Menü -->
+    <header>
+        <a href="#" class="logo">MarkaAdı</a>
+        <nav>
+            <a href="#hakkimizda">Hakkımızda</a>
+            <a href="#hizmetler">Hizmetler</a>
+            <a href="#iletisim">İletişim</a>
+        </nav>
+    </header>
+
+    <!-- Ana İçerik -->
+    <main>
+        <section class="hero">
+            <h1>Modern ve Hızlı Web Tasarımı</h1>
+            <p>Bu sayfa HTML5 ve CSS3 standartlarına göre, Google arama motoru botlarının kolayca okuyabileceği semantik yapıda kodlanmıştır.</p>
+            <a href="#hizmetler" class="btn">Daha Fazla Bilgi</a>
+        </section>
+
+        <section id="hizmetler" class="container">
+            <article class="card">
+                <h2>SEO Uyumlu Yapı</h2>
+                <p>Doğru başlık hiyerarşisi (h1, h2) ve meta açıklamaları sayesinde Google aramalarında öne çıkmanızı sağlar.</p>
+            </article>
+
+            <article class="card">
+                <h2>Mobil Uyumluluk</h2>
+                <p>Flexbox ve CSS Grid kullanılarak kodlandığı için telefon, tablet ve bilgisayar ekranlarına otomatik uyum sağlar.</p>
+            </article>
+
+            <article class="card">
+                <h2>Temiz ve Hızlı Kod</h2>
+                <p>Gereksiz kütüphanelerden arındırılmış saf kod yapısı sayesinde sayfa saniyenin altında açılır.</p>
+            </article>
+        </section>
+    </main>
+
+    <!-- Alt Bilgi -->
+    <footer>
+        <p>&copy; 2026 MarkaAdı. Tüm hakları saklıdır.</p>
+    </footer>
+
+</body>
+</html>
