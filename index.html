@@ -99,9 +99,6 @@ button:disabled {
   border-radius: 12px;
   box-shadow: 0 3px 12px #00000012;
 }
-#adminPanel {
-  display: block !important;
-}
 
 .form-section.active, .auth-section.active {
   display: block;
@@ -784,12 +781,9 @@ document.getElementById("signupForm")
   }
 
 });
-
 // LOGIN
 
-document.getElementById("loginForm")
-.addEventListener("submit", async function(event) {
-
+document.getElementById("loginForm").addEventListener("submit", async function(event) {
   event.preventDefault();
 
   const form = event.currentTarget;
@@ -797,45 +791,27 @@ document.getElementById("loginForm")
   const data = Object.fromEntries(new FormData(form).entries());
 
   button.disabled = true;
-
-  setAuthMessage(
-    "Giriş yapılıyor... / Logging in..."
-  );
+  setAuthMessage("Giriş yapılıyor...");
 
   try {
-
-    const { data: result, error } =
-      await db.auth.signInWithPassword({
-        email: data.email.trim(),
-        password: data.password
-      });
+    const { data: result, error } = await db.auth.signInWithPassword({
+      email: data.email.trim(),
+      password: data.password
+    });
 
     if (error) throw error;
 
-    updateAccountUI(result.user);
+    await updateAccountUI(result.user);
 
-    setAuthMessage(
-      "Başarıyla giriş yaptın! / Successfully logged in!",
-      "green"
-    );
-
+    setAuthMessage("Başarıyla giriş yaptın!", "green");
     form.reset();
 
   } catch (error) {
-
     console.error(error);
-
-    setAuthMessage(
-      "Giriş başarısız. E-posta ve şifreni kontrol et. / Login failed. Check your email and password.",
-      "red"
-    );
-
+    setAuthMessage("Giriş başarısız: " + error.message, "red");
   } finally {
-
     button.disabled = false;
-
   }
-
 });
 
 // LOGOUT
