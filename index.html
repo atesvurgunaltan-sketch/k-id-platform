@@ -42,11 +42,89 @@ footer{text-align:center;padding:25px;background:#4A1726;color:white;margin-top:
  nav{gap:12px}
  nav a{font-size:13px}
 }
+ /* K-ID SIDE MENU */
+.menu-button {
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  z-index: 1002;
+  width: 46px;
+  height: 46px;
+  border: 0;
+  border-radius: 10px;
+  background: #4A1726;
+  color: white;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.side-menu {
+  position: fixed;
+  top: 0;
+  left: -290px;
+  width: 270px;
+  height: 100%;
+  padding: 80px 20px 25px;
+  background: #4A1726;
+  z-index: 1001;
+  overflow-y: auto;
+  transition: left .25s ease;
+}
+
+.side-menu.open {
+  left: 0;
+}
+
+.side-menu a {
+  display: block;
+  padding: 14px;
+  margin: 5px 0;
+  color: #F3EBDD;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+.side-menu a:hover {
+  background: #7B263A;
+}
+
+.menu-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #0008;
+  z-index: 1000;
+}
+
+.menu-overlay.show {
+  display: block;
+}
+
+@media(max-width:600px) {
+  .menu-button {
+    top: 10px;
+    left: 10px;
+  }
+}
 </style>
 </head>
 
 <body>
+<button class="menu-button" id="menuButton" onclick="toggleMenu()">☰</button>
 
+<div class="menu-overlay" id="menuOverlay" onclick="toggleMenu()"></div>
+
+<aside class="side-menu" id="sideMenu">
+  <h2 style="color:#F3EBDD;">K-ID</h2>
+  <a href="#home" onclick="toggleMenu()">Ana Sayfa</a>
+  <a href="#events" onclick="toggleMenu()">Etkinlikler</a>
+  <a href="#store" onclick="toggleMenu()">Mağaza</a>
+  <a href="#companies" onclick="toggleMenu()">Şirketler</a>
+  <a href="#artists" onclick="toggleMenu()">Sanatçılar</a>
+  <a href="#applications" onclick="toggleMenu()">Başvurular</a>
+  <a href="#account" onclick="toggleMenu()">Profilim</a>
+</aside>
 <header>
 <h1>K-ID</h1>
 <p>Music Industry Roleplay / Müzik Endüstrisi</p>
@@ -1116,7 +1194,10 @@ async function startSite() {
 }
 
 startSite();
-
+function toggleMenu() {
+  document.getElementById("sideMenu").classList.toggle("open");
+  document.getElementById("menuOverlay").classList.toggle("show");
+}
 </script>
 </body>
 </html>
