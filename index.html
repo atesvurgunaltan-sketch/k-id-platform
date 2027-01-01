@@ -1317,14 +1317,11 @@ document.getElementById("profileForm").addEventListener("submit", async e => {
         .from("profile-photos")
         .getPublicUrl(path);
 
-      const { error: photoError } = await db
-        .from("profiles")
-        .upsert({
-          id: currentUser.id 
-          avatar_url: imageData.publicUrl 
-    }, { onConflict: "id" });
+      const { error: photoError } = await db.from("profiles")
+  .update({ avatar_url: imageData.publicUrl })
+  .eq("id", currentUser.id);
 
-      if (photoError) throw photoError;
+if (photoError) throw photoError;
 
       document.getElementById("profileAvatar").src = imageData.publicUrl;
     }
