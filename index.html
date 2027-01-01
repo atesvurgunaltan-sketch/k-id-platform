@@ -156,7 +156,54 @@ footer{text-align:center;padding:25px;background:#4A1726;color:white;margin-top:
 </section>
 
 <main class="container">
+<!-- PROFILE PAGE -->
+<section id="profile" class="hidden">
+  <h2>Profilim / My Profile</h2>
 
+  <div class="panel" style="text-align:center">
+    <img
+      id="profileAvatar"
+      src=""
+      alt="Profil fotoğrafı"
+      style="width:110px;height:110px;border-radius:50%;object-fit:cover;background:#E8D6D0"
+    >
+
+    <h2 id="profileDisplayName">Görünen Ad</h2>
+    <p id="profileUsername" class="muted">@kullaniciadi</p>
+
+    <p id="profileWallet" class="price">0 RP</p>
+    <button onclick="showProfileEditor()">Profili Düzenle</button>
+  </div>
+
+  <div class="panel">
+    <h3>Hesap Bilgilerim</h3>
+    <p id="profileEmail"></p>
+    <p id="profileFullName"></p>
+  </div>
+
+  <div class="panel hidden" id="profileEditor">
+    <h3>Profili Düzenle</h3>
+
+    <form id="profileForm">
+      <label>Görünen Ad</label>
+      <input name="display_name" required>
+
+      <label>Kullanıcı Adı</label>
+      <input name="username" minlength="3" maxlength="20" required>
+
+      <label>Profil Fotoğrafı</label>
+      <input name="avatar" type="file" accept="image/*">
+
+      <button type="submit">Değişiklikleri Kaydet</button>
+      <p id="profileStatus" class="status"></p>
+    </form>
+  </div>
+
+  <div class="panel">
+    <h3>Envanterim</h3>
+    <div id="profileInventory"></div>
+  </div>
+</section>
 <!-- ACCOUNT -->
 
 <section class="auth-section active" id="account">
