@@ -123,7 +123,7 @@ footer{text-align:center;padding:25px;background:#4A1726;color:white;margin-top:
   <a href="#companies" onclick="toggleMenu()">Şirketler</a>
   <a href="#artists" onclick="toggleMenu()">Sanatçılar</a>
   <a href="#applications" onclick="toggleMenu()">Başvurular</a>
-  <a href="#account" onclick="toggleMenu()">Profilim</a>
+  <a href="#profile" onclick="toggleMenu(): showProfile()">Profilim</a>
 </aside>
 <header>
 <h1>K-ID</h1>
@@ -1230,7 +1230,156 @@ if (!Number.isInteger(price) || price < 1 || price > 400) {
     loadProducts();
   }
 });
+// SHOW PROFILE
+function showProfile() {
+  document.querySelectorAll("main.container > section").forEach(section => {
+    section.classList.add("hidden");
+    section.classList.remove("active");
+  });
 
+  const profile = document.getElementById("profile");
+  profile.classList.remove("hidden");
+  profile.scrollIntoView({ behavior: "smooth" });
+
+  if (!currentUser) {
+    document.getElementById("account").classList.remove("hidden");
+    document.getElementById("account").classList.add("active");
+    message("authStatus", "Profilini görmek için giriş yapmalısın.", "red");
+    return;
+  }
+
+  const metadata = currentUser.user_metadata || {};
+
+  document.getElementById("profileDisplayName").textContent =
+    metadata.display_name || "İsimsiz";
+
+  document.getElementById("profileUsername").textContent =
+    "@" + (metadata.username || "kullanici");
+
+  document.getElementById("profileEmail").textContent =
+    "E-posta: " + currentUser.email;
+
+  document.getElementById("profileFullName").textContent =
+    "Ad Soyad: " + (metadata.first_name || "") + " " +
+    (metadata.last_name || "");
+
+  loadProfileData();
+}
+ function showProfileEditor() {
+  if (!currentUser) return;
+
+  const form = document.getElementById("profileForm");
+  const metadata = currentUser.user_metadata || {};
+
+  form.elements.display_name.value = metadata.display_name || "";
+  form.elements.username.value = metadata.username || "";
+
+  document.getElementById("profileEditor").classList.remove("hidden");
+}
+
+document.getElementById("profileForm").addEventListener("submit", async e => {
+  e.preventDefault();
+
+  if (!currentUser) return;
+
+  const form = e.currentTarget;
+  const button = form.querySelector("button");
+  const displayName = form.elements.display_name.value.trim();
+  const username = form.elements.username.value.trim().toLowerCase();
+  const avatarFile = form.elements.avatar.files[0];
+
+  if (!/^[a-z0-9_]{3,20}$/.test(username)) {
+    message("profileStatus", "Kullanıcı adı 3-20 karakter olmalı.", "red");
+    return;
+  }
+
+  if (avatarFile && (!avatarFile.type.startsWith("image/") ||
+      avatarFile.size > 5 * 1024 * 1024)) {
+    message("profileStatus", "Fotoğraf geçersiz veya 5 MB'dan büyük.", "red");
+    return;
+  }
+
+  button.disabled = true;
+  message("profileStatus", "Profil güncelleniyor...");
+
+  try {
+    if (avatarFile) {
+      const extension = avatarFile.name.split(".").pop().toLowerCase();
+      const path = `${currentUser.id}/${crypto.randomUUID()}.${extension}`;
+
+      const { error: uploadError } = await db.storage
+        .from("profile-photos")
+        .upload(path, avatarFile);
+
+      if (uploadError) throw uploadError;
+
+      const { data: imageData } = db.storage
+        .from("profile-photos")
+        .getPublicUrl(path);
+
+      const { error: photoError } = await db
+        .from("profiles")
+        .update({ avatar_url: imageData.publicUrl })
+        .eq("id", currentUser.id);
+
+      if (photoError) throw photoError;
+
+      document.getElementById("profileAvatar").src = imageData.publicUrl;
+    }
+
+    const { data, error } = await db.auth.updateUser({
+      data: {
+        ...currentUser.user_metadata,
+        display_name: displayName,
+        username: username
+      }
+    });
+
+    if (error) throw error;
+
+    currentUser = data.user;
+
+    document.getElementById("profileDisplayName").textContent = displayName;
+    document.getElementById("profileUsername").textContent = "@" + username;
+
+    message("profileStatus", "Profilin başarıyla güncellendi!", "green");
+  } catch (error) {
+    message("profileStatus", "Hata: " + error.message, "red");
+  } finally {
+    button.disabled = false;
+  }
+});
+ async function loadProfileData() {
+  if (!currentUser) return;
+
+  const metadata = currentUser.user_metadata || {};
+
+  const { data: profile } = await db
+    .from("profiles")
+    .select("avatar_url")
+    .eq("id", currentUser.id)
+    .maybeSingle();
+
+  const avatar = document.getElementById("profileAvatar");
+
+  if (profile?.avatar_url) {
+    avatar.src = profile.avatar_url;
+  } else {
+    avatar.removeAttribute("src");
+  }
+
+  const { data: wallet } = await db
+    .from("wallets")
+    .select("balance")
+    .eq("user_id", currentUser.id)
+    .maybeSingle();
+
+  document.getElementById("profileWallet").textContent =
+    (wallet?.balance ?? 0) + " RP";
+
+  document.getElementById("profileInventory").innerHTML =
+    document.getElementById("inventoryList").innerHTML;
+ }
 // START
 
 async function startSite() {
