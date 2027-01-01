@@ -1319,8 +1319,10 @@ document.getElementById("profileForm").addEventListener("submit", async e => {
 
       const { error: photoError } = await db
         .from("profiles")
-        .update({ avatar_url: imageData.publicUrl })
-        .eq("id", currentUser.id);
+        .upsert({
+          id: currentUser.id 
+          avatar_url: imageData.publicUrl 
+    }, { onConflict: "id" });
 
       if (photoError) throw photoError;
 
