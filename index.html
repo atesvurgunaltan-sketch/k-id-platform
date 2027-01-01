@@ -451,7 +451,14 @@ Envanterini görmek için giriş yap.
 </footer>
 
 <script>
+window.addEventListener("error", function(event) {
+  const status = document.getElementById("authStatus");
 
+  if (status) {
+    status.textContent = "JavaScript Hatası: " + event.message;
+    status.style.color = "red";
+  }
+});
 // SUPABASE CONNECTION
 
 const SUPABASE_URL = "https://dtvarvlzmgbzidsgpqaa.supabase.co";
