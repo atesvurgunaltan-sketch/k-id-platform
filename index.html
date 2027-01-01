@@ -111,7 +111,7 @@ footer{text-align:center;padding:25px;background:#4A1726;color:white;margin-top:
 <h2>Hesap İşlemleri / Account</h2><p class="muted">Başvuru ve etkinliklere katılım için giriş yap.</p>
 <div class="cards">
 <div class="card"><h3>Giriş Yap / Login</h3>
-<form id="loginForm">
+<form id="loginForm" onsubmit="event.preventDefault();">
 <label>E-posta / Email</label><input type="email" name="email" autocomplete="email" required>
 <label>Şifre / Password</label><input type="password" name="password" autocomplete="current-password" required>
 <button type="submit">Giriş Yap</button>
@@ -199,15 +199,6 @@ footer{text-align:center;padding:25px;background:#4A1726;color:white;margin-top:
 "use strict";
 
 // SUPABASE BAĞLANTISI
-const SUPABASE_URL = "https://dtvarvlzmgbzidsgpqaa.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_SjeNT1WRICsHSsZyoiaZ4g_rP6h8bU9";
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
-let currentUser = null;
-let isAdmin = false;
-let pendingFormId = null;
-let authUpdateRunning = false;
-
 window.addEventListener("error", event => {
   const status = document.getElementById("authStatus");
   if (status) {
@@ -215,6 +206,25 @@ window.addEventListener("error", event => {
     status.style.color = "red";
   }
 });
+
+const SUPABASE_URL = "https://dtvarvlzmgbzidsgpqaa.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_SjeNT1WRICsHSsZyoiaZ4g_rP6h8bU9";
+
+if (!window.supabase) {
+  const status = document.getElementById("authStatus");
+  if (status) {
+    status.textContent = "Supabase kütüphanesi yüklenemedi. İnternet bağlantısını kontrol edip sayfayı yenile.";
+    status.style.color = "red";
+  }
+  throw new Error("Supabase kütüphanesi yüklenemedi.");
+}
+
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+let currentUser = null;
+let isAdmin = false;
+let pendingFormId = null;
+let authUpdateRunning = false;
 
 function message(id, text, color="#7B263A") {
   const el = document.getElementById(id);
