@@ -1375,7 +1375,7 @@ document.getElementById("profileForm").addEventListener("submit", async e => {
     button.disabled = false;
   }
 });
- async function loadProfileData() {
+async function loadProfileData() {
   if (!currentUser) return;
 
   const metadata = currentUser.user_metadata || {};
@@ -1388,8 +1388,10 @@ document.getElementById("profileForm").addEventListener("submit", async e => {
 
   const avatar = document.getElementById("profileAvatar");
 
-  if (profile?.avatar_url) {
-    avatar.src = profile.avatar_url;
+  const savedAvatar = metadata.avatar_url || profile?.avatar_url;
+
+  if (savedAvatar) {
+    avatar.src = savedAvatar;
   } else {
     avatar.removeAttribute("src");
   }
@@ -1405,7 +1407,7 @@ document.getElementById("profileForm").addEventListener("submit", async e => {
 
   document.getElementById("profileInventory").innerHTML =
     document.getElementById("inventoryList").innerHTML;
- }
+}
 // START
 
 async function startSite() {
