@@ -1310,13 +1310,18 @@ document.getElementById("profileForm").addEventListener("submit", async e => {
   message("profileStatus", "Profil güncelleniyor...");
 
   try {
+    let avatarUrl = currentUser.user_metadata?.avatar_url || null;
+
     if (avatarFile) {
       const extension = avatarFile.name.split(".").pop().toLowerCase();
       const path = `${currentUser.id}/${crypto.randomUUID()}.${extension}`;
 
       const { error: uploadError } = await db.storage
         .from("profile-photos")
-        .upload(path, avatarFile);
+        .upload(path, avatarFile, {
+          contentType: avatarFile.type,
+          upsert: false
+        });
 
       if (uploadError) throw uploadError;
 
@@ -1324,22 +1329,37 @@ document.getElementById("profileForm").addEventListener("submit", async e => {
         .from("profile-photos")
         .getPublicUrl(path);
 
-      const { error: photoError } = await db.from("profiles")
-  .update({ avatar_url: imageData.publicUrl })
-  .eq("id", currentUser.id);
-
-if (photoError) throw photoError;
-
-      document.getElementById("profileAvatar").src = imageData.publicUrl;
+      avatarUrl = imageData.publicUrl;
     }
 
     const { data, error } = await db.auth.updateUser({
       data: {
         ...currentUser.user_metadata,
         display_name: displayName,
-        username: username
+        username: username,
+        avatar_url: avatarUrl
       }
     });
+
+    if (error) throw error;
+
+    currentUser = data.user;
+
+    document.getElementById("profileDisplayName").textContent = displayName;
+    document.getElementById("profileUsername").textContent = "@" + username;
+
+    if (avatarUrl) {
+      document.getElementById("profileAvatar").src = avatarUrl;
+    }
+
+    message("profileStatus", "Profilin başarıyla güncellendi!", "green");
+
+  } catch (error) {
+    message("profileStatus", "Hata: " + error.message, "red");
+  } finally {
+    button.disabled = false;
+  }
+});
 
     if (error) throw error;
 
