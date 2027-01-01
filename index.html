@@ -1348,26 +1348,6 @@ document.getElementById("profileForm").addEventListener("submit", async e => {
     document.getElementById("profileDisplayName").textContent = displayName;
     document.getElementById("profileUsername").textContent = "@" + username;
 
-    if (avatarUrl) {
-      document.getElementById("profileAvatar").src = avatarUrl;
-    }
-
-    message("profileStatus", "Profilin başarıyla güncellendi!", "green");
-
-  } catch (error) {
-    message("profileStatus", "Hata: " + error.message, "red");
-  } finally {
-    button.disabled = false;
-  }
-});
-
-    if (error) throw error;
-
-    currentUser = data.user;
-
-    document.getElementById("profileDisplayName").textContent = displayName;
-    document.getElementById("profileUsername").textContent = "@" + username;
-
     message("profileStatus", "Profilin başarıyla güncellendi!", "green");
   } catch (error) {
     message("profileStatus", "Hata: " + error.message, "red");
