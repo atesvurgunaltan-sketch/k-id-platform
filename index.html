@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>K-ID | Music Industry Roleplay</title>
+<title>K-ID | Ana Sayfa</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
@@ -51,20 +51,26 @@ footer{text-align:center;padding:25px;background:#4A1726;color:white;margin-top:
  nav a{font-size:13px}
  .menu-button{top:10px;left:10px}
 }
+
+/* Separate page view: index.html */
+body[data-page="home"] #home{display:block;}
+body[data-page="home"] main.container > section:not(#home){display:none!important;}
 </style>
 </head>
-<body>
+<body data-page="home">
 <button class="menu-button" id="menuButton" onclick="toggleMenu()" aria-label="Menüyü aç">☰</button>
 <div class="menu-overlay" id="menuOverlay" onclick="toggleMenu()"></div>
 <aside class="side-menu" id="sideMenu">
 <h2 style="color:#F3EBDD">K-ID</h2>
-<a href="#home" onclick="toggleMenu()">Ana Sayfa</a>
-<a href="#events" onclick="toggleMenu()">Etkinlikler</a>
-<a href="#store" onclick="toggleMenu()">Mağaza</a>
-<a href="#companies" onclick="toggleMenu()">Şirketler</a>
-<a href="#artists" onclick="toggleMenu()">Sanatçılar</a>
-<a href="#applications" onclick="toggleMenu()">Başvurular</a>
-<button type="button" class="side-menu-profile" onclick="openProfileFromMenu()">Profilim</button>
+<a href="index.html">Ana Sayfa</a>
+<a href="companies.html">Şirketler</a>
+<a href="artists.html">Sanatçılar</a>
+<a href="applications.html">Başvurular</a>
+<a href="events.html">Etkinlikler</a>
+<a href="store.html">Mağaza</a>
+<a href="account.html">Hesabım</a>
+<a href="profile.html">Profilim</a>
+<a href="admin.html" id="adminLink" class="hidden">Yönetim</a>
 </aside>
 
 <header>
@@ -72,9 +78,9 @@ footer{text-align:center;padding:25px;background:#4A1726;color:white;margin-top:
 <p>Music Industry Roleplay / Müzik Endüstrisi</p>
 </header>
 <nav>
-<a href="#home">Ana Sayfa</a><a href="#companies">Şirketler</a><a href="#artists">Sanatçılar</a>
-<a href="#applications">Başvurular</a><a href="#events">Etkinlikler</a><a href="#store">Mağaza</a>
-<a href="#account">Hesabım</a><a href="#adminPanel" id="adminLink" class="hidden">Yönetim</a>
+<a href="index.html">Ana Sayfa</a><a href="companies.html">Şirketler</a><a href="artists.html">Sanatçılar</a>
+<a href="applications.html">Başvurular</a><a href="events.html">Etkinlikler</a><a href="store.html">Mağaza</a>
+<a href="account.html">Hesabım</a><a href="profile.html">Profilim</a><a href="admin.html" id="adminNavLink" class="hidden">Yönetim</a>
 </nav>
 <div class="account-bar" id="accountBar">
 <span id="accountText"></span><br><span id="walletText"></span><br>
