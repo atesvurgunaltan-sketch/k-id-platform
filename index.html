@@ -41,6 +41,8 @@ footer{text-align:center;padding:25px;background:#4A1726;color:white;margin-top:
 .side-menu.open{left:0}
 .side-menu a{display:block;padding:14px;margin:5px 0;color:#F3EBDD;text-decoration:none;border-radius:8px;font-weight:bold}
 .side-menu a:hover{background:#7B263A}
+.side-menu .side-menu-profile{display:block;width:100%;text-align:left;padding:14px;margin:5px 0;border:0;border-radius:8px;background:transparent;color:#F3EBDD;font-weight:bold;font-size:16px;cursor:pointer}
+.side-menu .side-menu-profile:hover{background:#7B263A}
 .menu-overlay{display:none;position:fixed;inset:0;background:#0008;z-index:1000}
 .menu-overlay.show{display:block}
 @media(max-width:600px){
@@ -62,7 +64,7 @@ footer{text-align:center;padding:25px;background:#4A1726;color:white;margin-top:
 <a href="#companies" onclick="toggleMenu()">Şirketler</a>
 <a href="#artists" onclick="toggleMenu()">Sanatçılar</a>
 <a href="#applications" onclick="toggleMenu()">Başvurular</a>
-<a href="#profile" onclick="toggleMenu();showProfile();return false">Profilim</a>
+<button type="button" class="side-menu-profile" onclick="openProfileFromMenu()">Profilim</button>
 </aside>
 
 <header>
@@ -760,6 +762,11 @@ async function loadProfileData() {
 }
 
 // MENÜ
+function openProfileFromMenu() {
+  toggleMenu();
+  showProfile();
+}
+
 function toggleMenu() {
   document.getElementById("sideMenu").classList.toggle("open");
   document.getElementById("menuOverlay").classList.toggle("show");
