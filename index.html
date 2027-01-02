@@ -111,7 +111,7 @@ footer{text-align:center;padding:25px;background:#4A1726;color:white;margin-top:
 <h2>Hesap İşlemleri / Account</h2><p class="muted">Başvuru ve etkinliklere katılım için giriş yap.</p>
 <div class="cards">
 <div class="card"><h3>Giriş Yap / Login</h3>
-<form id="loginForm" onsubmit="event.preventDefault();">
+<form id="loginForm" onsubmit="document.getElementById('authStatus').textContent='Form tetiklendi; giriş kodu henüz yanıt vermedi.'; return false;">
 <label>E-posta / Email</label><input type="email" name="email" autocomplete="email" required>
 <label>Şifre / Password</label><input type="password" name="password" autocomplete="current-password" required>
 <button type="submit">Giriş Yap</button>
